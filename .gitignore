@@ -1,5 +1,6 @@
 tt.*
 .tests
+*.local.lua
 doc/tags
 debug
 .repro
