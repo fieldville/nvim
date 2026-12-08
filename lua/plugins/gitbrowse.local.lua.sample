@@ -1,0 +1,25 @@
+-- gitbrowse.local.lua のテンプレート。
+--
+-- 使い方:
+--   cp lua/plugins/gitbrowse.local.lua.sample lua/plugins/gitbrowse.local.lua
+--   コピー後、下記のドメインを実際の値に書き換える (. は %. でエスケープする)
+--
+-- gitbrowse.local.lua (*.local.lua) は .gitignore 対象なのでコミットされない。
+-- PCごとに上記のコピー作業を行うこと。
+return {
+  {
+    "folke/snacks.nvim",
+    opts = {
+      gitbrowse = {
+        url_patterns = {
+          ["github%.example%.com"] = {
+            branch = "/tree/{branch}",
+            file = "/blob/{branch}/{file}#L{line_start}-L{line_end}",
+            permalink = "/blob/{commit}/{file}#L{line_start}-L{line_end}",
+            commit = "/commit/{commit}",
+          },
+        },
+      },
+    },
+  },
+}
